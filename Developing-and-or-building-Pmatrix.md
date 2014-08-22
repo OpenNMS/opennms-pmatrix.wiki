@@ -56,12 +56,13 @@ This should start the build. Maven will download a number of dependencies before
 ## View the project in eclipse
 ```
 (Note these steps require that eclipse has the m2e plugin installed)
-start eclipse and select a new workspace location
-right click in the Project Explorer and select import>Maven>Existing Maven Projects
-browse to opennms-pmatrix as the Root Folder
-select all the projects pom.xml and Finish
+a) start eclipse and select a new workspace location
+b) right click in the Project Explorer and select import>Maven>Existing Maven Projects
+c) browse to opennms-pmatrix as the Root Folder, select all the projects pom.xml and Finish
+```
 Eclipse should display dialogues saying importing maven projects and updating dependencies
 When complete you will have five projects in your workspace;
+```
 opennms-pmatrix (the parent project)
 opennms-pmatrix-tests (miscellaneous test classes which can be run manually)
 vaadin-pmatrix (the osgi opennms-dashlet)
@@ -84,3 +85,6 @@ Select jetty web app > vaadin-pmatrix
 set jetty version to 7.n (latest version 7 will do) 
 ```
 the project can now be run in the Eclipse IDE using  >run as>JettyRun
+
+## deploy the project
+Once you have built the project, each module will have a jar created in the target folder. See the instructions to [deploy to a running OpenNMS|installing the Pmatrix application in OpenNMS] or to a [stand alone jetty web server|Deploying Pmatrix to Jetty]. 
