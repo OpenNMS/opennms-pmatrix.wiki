@@ -154,7 +154,9 @@ A full configuration is given below
  pmatrix.archive.persistanceCron=0 0/5 * * * ?
 ```
 
-h3. Examining JMX instrumentation with jconsole
+## Examining JMX instrumentation with jconsole
+
+(NOTE JMX only works within Jetty stand alone and not in the OpenNMS karaf OSGi container which would probably need to have apache aries installed to work)
 
 The pmatrix application has been instrumented with JMX beans. The mvn:jetty-run target already has the correct configuration to run JMX. In a production environment, to be able to see these beans you need to set up jetty to allow JMX monitoring. To do this uncomment the following line in start.ini
 ```
