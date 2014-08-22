@@ -2,6 +2,8 @@
 
 The OpenNMS Pmatrix Display provides a matrix of cells each containing the results of real time calculations on data collected by OpenNMS. Pmatrix can run stand alone in a separate jetty web server or as a vaadin-dashlet which displays within the OpenNMS dashboard. A video presentation describing the Pmatrix use case is available [here](http://opennms.co.uk/wordpress/2014/04/29/opennms-pmatrix-making-a-noc-more-like-a-trading-floor/)
 
+PLEASE NOTE - THIS DOCUMENTATION STILL REQUIRES SOME WORK BUT SHOULD BE GOOD ENOUGH TO GET GOING
+
 ##  Documentation
 
 The following documentation is available
