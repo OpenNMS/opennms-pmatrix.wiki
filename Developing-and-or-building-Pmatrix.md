@@ -36,7 +36,7 @@ This will create a directory called opennms-pmatrix which is the root git folder
 cd opennms-pmatrix
 git pull origin master (will pull the latest changes)
 
-h2. Build the pmatrix project
+## Build the pmatrix project
 
 The first time you build the project you need to compile the vaadin javascript. This takes quite a long time but only needs to be done once (unless you change the widget set - which we aren't doing) by enabling the compile-widgetset profile
 ```
@@ -61,10 +61,12 @@ right click in the Project Explorer and select import>Maven>Existing Maven Proje
 browse to opennms-pmatrix as the Root Folder
 select all the projects pom.xml and Finish
 Eclipse should display dialogues saying importing maven projects and updating dependencies
-When complete you will have three projects in your workspace;
+When complete you will have five projects in your workspace;
 opennms-pmatrix (the parent project)
-opennms-pmatrix-tests (miscellaneous test projects)
-vaadin-pmatrix (the war project which is the main application)
+opennms-pmatrix-tests (miscellaneous test classes which can be run manually)
+vaadin-pmatrix (the osgi opennms-dashlet)
+pmatrix-theme  (the osgi vaadin themes for the opennms-dashlet)
+vaadin-pmatrix-war (the war project which is the main application if running in Jetty)
 ```
 ## Test the project
 
