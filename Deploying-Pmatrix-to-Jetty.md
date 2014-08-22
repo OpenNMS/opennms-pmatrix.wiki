@@ -1,21 +1,22 @@
-h1. Introduction
+## Introduction
 
-Having successfully installed jetty following [Setting up a Jetty Web Server for Pmatrix], we now need to install the Pmatrix application.
+Having successfully installed jetty following [[Setting up a Jetty Web Server for Pmatrix]], we now need to install the Pmatrix application.
 
-h2. download and deploy Pmatrix war
+## download and deploy Pmatrix war
 
 The Pmatrix application is packaged as a war file named
-    vaadin-pmatrix-<version Number>.war
-This can be built from source using the instructions [Developing and or building Pmatrix]
-
-or a pre-compiled war can be can be downloaded from here http://entimoss.myzen.co.uk/dropbox/pmatrixfiles/
+```
+    vaadin-pmatrix-war<version Number>.war
+```
+This can be built from source using the instructions [[Developing and or building Pmatrix]]
 
 The war file is simply deployed by placing it in the directory
+```
 <jetty home>/webapps
-
+```
 The war can be hot deployed in a running server. However, before doing this, you should turn jetty off and set the following configuration files to make sure the application has its correct configuration
 
-h2. persisted data directory TempHistory 
+## persisted data directory TempHistory 
 
 The pmatrix application regularly persists received data into files held in a local directory
 you need to create a directory to store these files. Create this directory at the root of the Jetty installation
@@ -24,18 +25,19 @@ mkdir <jetty home>/TempHistory
 h2. Jetty configuration files for pmatrix
 
 To keep things simple, the configuration of the Pmatrix application is held in only a few files which are placed in the root directory of the jetty server i.e.;
+```
 <jetty home>/
       start.ini
       log4j2.xml
       pmatrix.properties
       pmatrixConfiguration.xml
-
+```
 h3. start.ini setting system variables for pmatrix
 
-<jetty home>/start.ini is part of the standard Jetty distribution and is read whenever jetty starts. 
+`<jetty home>/start.ini` is part of the standard Jetty distribution and is read whenever jetty starts. 
 We create some java system variables in start.ini to bootstrap the pmatrix configuration. Part way down the start.ini file you will see a commented out JVM arguments section.
 uncomment the --exec line and add the following lines;
-
+```
  --exec
  # values added for pmatrix initialisation
  # standard way to set up jetty to use slf4j log and log4j2 
@@ -44,20 +46,21 @@ uncomment the --exec line and add the following lines;
 
 # tells pmatrix where to find its pmatrix.properties configuration file
  -Dpmatrix.properties.location=file:pmatrix.properties
-
+```
 h3. log4j2.xml setting logging levels for pmatrix
 
 An example file is in the repository here https://xp-dev.com/sc/196157/HEAD/%2Fopennms-pmatrix%2Fvaadin-pmatrix%2Fsrc%2Ftest%2Fresources%2Flog4j2.xml
 
-create the following <jetty home>/log4j2.xml file. 
+create the following `<jetty home>/log4j2.xml` file. 
 By default this will log through the Consol (stderr/stdout) to jetty's internal log which writes log files to the directory
+```
 <jetty home>/Logs 
 Log files are rotated on each restart but an grow big if there are a lot of errors. Note that in production, you should change 
 org.opennms.features.vaadin.pmatrix" level="debug"
 to
 org.opennms.features.vaadin.pmatrix" level="info"
 
-@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration status="WARN">
   <appenders>
@@ -77,14 +80,14 @@ org.opennms.features.vaadin.pmatrix" level="info"
     </root>
   </loggers>
 </configuration>
-@
 
+```
 h3. pmatrix.properties sets main configuration properties for pmatrix
 
 An example is in the repository here https://xp-dev.com/sc/196157/HEAD/%2Fopennms-pmatrix%2Fvaadin-pmatrix%2Fsrc%2Fmain%2Fresources%2Fdefaultpmatrix.properties 
 
 The pmatrix.properties file has the following contents. 
-
+```
 pmatrix.config.performance.listener.port=8999
 Sets the port on which pmatrix listens for data. Port 8999 is the default port to which OpenNMS sends data
 (this is set by org.opennms.rrd.tcp.port property in the rrd-configuration.properties file). You may need to change this if you have firewall issues
@@ -117,7 +120,7 @@ In a production environment, persisting should not happen very often as it poten
 Perhaps an optimum setting is once an hour.
 
 A full configuration is given below
-@
+```
  # ***********************************************************************************
  # This properties file sets the default pmatrix properties for loading configurations
  # ***********************************************************************************
@@ -145,15 +148,15 @@ A full configuration is given below
  # every 5  minutes= 0 0/5 * * * *
  # see http://www.quartz-scheduler.org/documentation/quartz-2.2.x/tutorials/crontrigger
  # see also http://www.cronmaker.com/ for on line utility to help
- pmatrix.archive.persistanceCron=0 0/5 * * * *
-@
+ pmatrix.archive.persistanceCron=0 0/5 * * * ?
+```
 
 h3. Examining JMX instrumentation with jconsole
 
 The pmatrix application has been instrumented with JMX beans. The mvn:jetty-run target already has the correct configuration to run JMX. In a production environment, to be able to see these beans you need to set up jetty to allow JMX monitoring. To do this uncomment the following line in start.ini
-
+```
 etc/jetty-jmx.xml
-
+```
 for more details see https://wiki.eclipse.org/Jetty/Howto/Run_Jetty_with_JConsole
 
 The jconsole JMX monitor is a standard feature in the Java JDK. Start jconsole by typing 'jconsole' in a new terminal. (Don't close the terminal as it will close jconsole)
@@ -184,6 +187,6 @@ Message buffers are the containers of performance data sent from OpenNMS.
 DataPointMapDaoImpl class exposes the following attributes
   dataPointMapUpdateListenersCount: The count of instances of pmatrix displays registered for updates. (This corresponds to the number of displays simultaneously open for viewing in a browser).
 
-h2. Configuring the pmatrix tables
+## Configuring the pmatrix tables
 
-The next step is to create the file described by pmatrix.config.filelocation (here pmatrixConfiguration.xml) to configure your tables. This is covered in [Configuring Pmatrix Tables]
+The next step is to create the file described by pmatrix.config.filelocation (here pmatrixConfiguration.xml) to configure your tables. This is covered in [[Configuring Pmatrix Tables]]
