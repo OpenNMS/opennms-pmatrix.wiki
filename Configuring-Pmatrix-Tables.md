@@ -38,8 +38,8 @@ java -cp opennms-pmatrix-tests-<version>-jar-with-dependencies.jar org.opennms.f
 
 # Configuring Pmatrix to received data
 
-The [example default configuration file PmatrixConfiguration.xml](..blob/master/vaadin-pmatrix/src/main/resources/defaultPmatrixConfiguration.xml) contains a working configuration with comments to get you started. 
+The [example default configuration file PmatrixConfiguration.xml](https://github.com/OpenNMS/opennms-pmatrix/blob/master/vaadin-pmatrix/src/main/resources/defaultPmatrixConfiguration.xml) contains a working configuration with comments to get you started. 
 
-The [example default pmatrix.properties](..blob/master/vaadin-pmatrix/src/main/resources/defaultpmatrix.properties) also contains a starting point.
+The [example default pmatrix.properties](https://github.com/OpenNMS/opennms-pmatrix/blob/master/vaadin-pmatrix/src/main/resources/defaultpmatrix.properties) also contains a starting point.
 
 
