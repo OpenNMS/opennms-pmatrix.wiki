@@ -4,14 +4,13 @@ In this section we shall describe how to set up OpenNMS to send performance data
 
 ## Configuring OpenNMS to send data
 
-
-## setting up OpenNMS performance data forwarding
+### setting up OpenNMS performance data forwarding
 
 The OpenNMS instructions for setting up performance data forwarding are here:
 see http://www.opennms.org/wiki/Performance_Data_TCP_Export
 This page also links to an OpenNMS test jar (perfdata-receiver-1.0.jar) which can be used to test that OpenNMS is sending data.
 
-## Testing utilities 
+### Testing utilities 
 
 In addition to the OpenNMS performance receiver, there are two test utilities for pmatrix. These are contained in the jar file: opennms-pmatrix-tests-<version>-jar-with-dependencies.jar 
 
