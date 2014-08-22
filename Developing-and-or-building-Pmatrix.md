@@ -87,4 +87,4 @@ set jetty version to 7.n (latest version 7 will do)
 the project can now be run in the Eclipse IDE using  >run as>JettyRun
 
 ## deploy the project
-Once you have built the project, each module will have a jar created in the target folder. See the instructions to [deploy to a running OpenNMS|installing the Pmatrix application in OpenNMS] or to a [stand alone jetty web server|Deploying Pmatrix to Jetty]. 
+Once you have built the project, each module will have a jar created in the target folder. See the instructions to [[deploy to a running OpenNMS|installing the Pmatrix application in OpenNMS]] or to a [[stand alone jetty web server|Deploying Pmatrix to Jetty]]. 
