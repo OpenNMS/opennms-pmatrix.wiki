@@ -47,7 +47,7 @@ uncomment the --exec line and add the following lines;
 # tells pmatrix where to find its pmatrix.properties configuration file
  -Dpmatrix.properties.location=file:pmatrix.properties
 ```
-h3. log4j2.xml setting logging levels for pmatrix
+## log4j2.xml setting logging levels for pmatrix
 
 An example file is in the repository here https://github.com/OpenNMS/opennms-pmatrix/blob/master/vaadin-pmatrix/src/test/resources/log4j2.xml
 
@@ -82,37 +82,40 @@ org.opennms.features.vaadin.pmatrix" level="info"
 </configuration>
 
 ```
-h3. pmatrix.properties sets main configuration properties for pmatrix
 
-An example is in the repository here https://xp-dev.com/sc/196157/HEAD/%2Fopennms-pmatrix%2Fvaadin-pmatrix%2Fsrc%2Fmain%2Fresources%2Fdefaultpmatrix.properties 
+## pmatrix.properties sets main configuration properties for pmatrix
+
+An example is in the repository here [example default pmatrix.properties](https://github.com/OpenNMS/opennms-pmatrix/blob/master/vaadin-pmatrix/src/main/resources/defaultpmatrix.properties) 
 
 The pmatrix.properties file has the following contents. 
-```
-pmatrix.config.performance.listener.port=8999
+
+`pmatrix.config.performance.listener.port=8999`
 Sets the port on which pmatrix listens for data. Port 8999 is the default port to which OpenNMS sends data
 (this is set by org.opennms.rrd.tcp.port property in the rrd-configuration.properties file). You may need to change this if you have firewall issues
 
-pmatrix.config.filelocation
-sets the location and name of the primary configuration file for the tables to be displayed. The pmatrixConfiguration.xml is described <TBD HERE>
+`pmatrix.config.filelocation`
+sets the location and name of the primary configuration file for the tables to be displayed. The pmatrixConfiguration.xml is described TBD
 
 The pmatrix display regularly holds most of its data in memory for fast calculations but persists this data regularly so that it can restart without loosing historical data. The data is persisted as an xml file within a given history directory. This is set outside the normal Jetty working directory so that it will not be overwritten on restart. If the server is restarted, the pmatrix application tries to read the persisted data before beginning it's operation. If the configuration used to create the persisted data is not compatible with the latest configuration, the data is dis-guarded.
 
-pmatrix.archive.directorylocation
+`pmatrix.archive.directorylocation`
 sets the directory location where persisted data will be saved. (Note that this should point to the directory TempHistory created above).
 
-pmatrix.archive.fileName
+`pmatrix.archive.fileName`
 gives the name for the file where historical data will be stored. The file is updated regularly and old versions of the file are given the filename appended with the date thus;
+```
 historyConfig.xml
 historyConfig.xml.20143027033000
 etc.
+```
 
 The maximum number of files which will be stored is given by the variable
-pmatrix.archive.fileMaxNumber
+`pmatrix.archive.fileMaxNumber`
 
-if pmatrix.archive.persistHistoricData=false, no data is persisted; true, data is persisted
+if `pmatrix.archive.persistHistoricData=false`, no data is persisted; true, data is persisted
 
 Finally, the regularity of persisting the data is set by a Cron definition given in the property
-pmatrix.archive.persistanceCron
+`pmatrix.archive.persistanceCron`
 
 The definition of this cron string is quite complex but comprehensively described in 
 http://www.quartz-scheduler.org/documentation/quartz-2.2.x/tutorials/crontrigger
