@@ -49,7 +49,7 @@ uncomment the --exec line and add the following lines;
 ```
 h3. log4j2.xml setting logging levels for pmatrix
 
-An example file is in the repository here https://xp-dev.com/sc/196157/HEAD/%2Fopennms-pmatrix%2Fvaadin-pmatrix%2Fsrc%2Ftest%2Fresources%2Flog4j2.xml
+An example file is in the repository here https://github.com/OpenNMS/opennms-pmatrix/blob/master/vaadin-pmatrix/src/test/resources/log4j2.xml
 
 create the following `<jetty home>/log4j2.xml` file. 
 By default this will log through the Consol (stderr/stdout) to jetty's internal log which writes log files to the directory
