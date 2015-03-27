@@ -17,3 +17,28 @@ Pmatrix is configured in OpenNMS by dropping 2 files into the `<opennms-home>\et
 <opennms-home>\etc\pmatrixConfiguration.xml
 ```
 If these files are not present, Pmatrix will start but with a default dummy configuration. The content of these files is described in  [[Configuring Pmatrix Tables]]
+
+## Enable the TCP Exporter
+
+In order to actually get data to the dashlet, the TCP exporter has to be enabled. 
+
+Edit the <code>rrd-configuration.properties</code> file and configure it by filling in the appropriate values:
+
+     # If you would like to export performance data to an external system
+     # over a TCP port, please set org.opennms.rrd.usetcp to 'true' and fill
+     # in your values for the external listener.
+     #org.opennms.rrd.usetcp=false
+     org.opennms.rrd.usetcp=true
+     #
+     # The IPv4 address or hostname of the target system
+     #org.opennms.rrd.tcp.host=
+     org.opennms.rrd.tcp.host=localhost
+     #
+     # The TCP port where the target system is listening for performance data
+     #org.opennms.rrd.tcp.port=
+     org.opennms.rrd.tcp.port=8999
+     #
+     # The queue size for outgoing TCP metrics
+     #org.opennms.rrd.queuing.queueSize=50000
+
+The listen port of 8999 is configured in the Pmatrix properties file.
