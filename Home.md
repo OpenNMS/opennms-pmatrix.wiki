@@ -2,7 +2,7 @@
 
 <a href="http://tmxatrium.com">TMX Atrium</a> is using OpenNMS to collect on a number of latency metrics. Since providing low-latency networks is their business, they wanted a way to visualize this data in real time, thus they sponsored the development of this feature: the Performance Matrix.
 
-The OpenNMS Pmatrix Display provides a matrix of cells each containing the results of real time calculations on data collected by OpenNMS. It doesn't look at the stored data, instead it uses the <a href="http://www.opennms.org/wiki/Performance_Data_TCP_Export">OpenNMS Performance Data Export</a> feature. That feature allows for the transmission of collected data via a TCP socket. The Pmatrix code listens for this data, and if it finds a match it adds the data to the matrix. A variety of averaging functions can be selected, and the overall trend of the data (up or down) is also displayed.
+The OpenNMS Pmatrix display provides a matrix of cells each containing the results of real time calculations on data collected by OpenNMS. It doesn't look at the stored data, instead it uses the <a href="http://www.opennms.org/wiki/Performance_Data_TCP_Export">OpenNMS Performance Data Export</a> feature. That feature allows for the transmission of collected data via a TCP socket. The Pmatrix code listens for this data, and if it finds a match it adds the data to the matrix. A variety of averaging functions can be selected, and the overall trend of the data (up or down) is also displayed.
 
 For example, the data exporter may send an XML block that looks like this:
 
